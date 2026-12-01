@@ -1,6 +1,6 @@
 # Portfolio — Eliada Salla
 
-**Full-Stack Software Engineer building scalable, high-performance web products.**
+**Full Stack Developer building web applications end to end — from React interfaces to PostgreSQL queries.**
 
 An interactive CV, built as a miniature macOS desktop that runs in the browser.
 

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { BookUser, Link2, MapPin, UserRound } from "lucide-react";
-import { profile, education, topSkills } from "@/lib/data";
+import { profile, education, languages, topSkills } from "@/lib/data";
 import { SocialIcon } from "@/components/BrandIcon";
 import { Avatar } from "@/components/Avatar";
 import { HeroActions } from "@/components/HeroActions";
@@ -90,6 +90,20 @@ function Background() {
               {entry.period}
             </p>
           </div>
+        ))}
+      </div>
+
+      <h2 className="mt-8 text-sm font-semibold uppercase tracking-wide text-muted-foreground">
+        Languages
+      </h2>
+      <div className="mt-3 flex flex-wrap gap-2">
+        {languages.map((language) => (
+          <span
+            key={language}
+            className="rounded-md border border-border bg-card px-2.5 py-1 text-sm"
+          >
+            {language}
+          </span>
         ))}
       </div>
     </div>

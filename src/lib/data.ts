@@ -5,8 +5,8 @@
 
 export const profile = {
   name: "Eliada Salla",
-  role: "Full-Stack Developer",
-  company: "BIZ360",
+  role: "Full Stack Developer",
+  company: "Open to work",
   location: "Tirana, Albania",
   email: "eliada.salla@outlook.com",
   phone: "+355 69 340 6752",
@@ -23,21 +23,20 @@ export const profile = {
    * anything, and 51% is where the face sits.
    */
   photoPosition: "51% 50%",
-  tagline: "Full-stack developer shipping end-to-end web products.",
+  tagline: "Full stack developer building web apps with React, Next.js, NestJS and PostgreSQL.",
   /** The one-line value proposition, used as the hero headline. */
   headline:
-    "Full-Stack Software Engineer building scalable, high-performance web products.",
+    "Full Stack Developer building web applications end to end — from React interfaces to PostgreSQL queries.",
   /**
    * Path to a CV under public/, e.g. "/eliada-salla-cv.pdf". While this is
    * undefined the Download CV action is hidden rather than shipped broken.
    */
   resume: undefined as string | undefined,
   bio: [
-    "Hi — I'm Eliada, a full-stack developer with 3+ years of experience and a Computer Science degree from the University of New York, Tirana. I build web applications with React, Next.js and TypeScript on the front end, and Node.js, NestJS and PostgreSQL behind them.",
-    "I care about REST APIs that are pleasant to consume, reusable component architecture, and Docker-based deployments that behave the same everywhere. This portfolio is built as a small macOS desktop — open the apps in the dock to explore my work.",
+    "Hi — I'm Eliada, a full stack developer with 2+ years of commercial experience building web applications with React, Next.js, TypeScript, Node.js, NestJS and PostgreSQL. I hold a B.Sc. in Computer Science from the University of New York Tirana and I'm currently pursuing an M.Sc. in Computer Science & Artificial Intelligence.",
+    "I work across REST APIs, third-party integrations and Docker, and I like tracing a problem from the browser all the way down to the SQL query. I'm looking for a junior full stack role in Tirana or remote. This portfolio is built as a small macOS desktop — open the apps in the dock to explore my work.",
   ],
   socials: [
-    // TODO: confirm the exact LinkedIn slug — this is a best guess from the CV.
     { label: "GitHub", url: "https://github.com/Eliada02", handle: "@Eliada02" },
     {
       label: "LinkedIn",
@@ -79,8 +78,6 @@ export type Project = {
   solution?: string;
 };
 
-// TODO: add named client / personal projects here — the CV documents the work
-// in aggregate rather than per project.
 export const projects: Project[] = [
   {
     id: "desktop-portfolio",
@@ -99,30 +96,43 @@ export const projects: Project[] = [
       "An operating system you can actually use, so exploring it is the demonstration.",
   },
   {
-    id: "freelance-client-apps",
-    name: "Client Web Applications",
-    year: "2024 — Present",
-    summary: "Full-stack apps delivered end to end for private clients.",
+    id: "ai-backend-service",
+    name: "AI as a Backend Service",
+    year: "2024",
+    summary: "B.Sc. thesis: plain-language instructions turned into MySQL CRUD.",
     description:
-      "Freelance work covering the complete lifecycle: requirements gathering, architecture, development and Dockerized deployment, plus post-launch support. React/Next.js frontends in TypeScript, NestJS REST APIs documented with Swagger, and PostgreSQL for relational data.",
-    tags: ["Next.js", "NestJS", "PostgreSQL", "Docker"],
+      "A Go web service on AWS EC2 that turns plain-language instructions into MySQL CRUD operations via the OpenAI API and a code-generation model. Tested with Postman, with responses in about 4–7 seconds. The case study is on GitHub.",
+    tags: ["Go", "Node.js", "MySQL", "AWS", "OpenAI API"],
+    repo: "https://github.com/Eliada02",
     accent: "from-brand-magenta to-brand-ink",
     problem:
-      "Clients needed a finished product, not a front end handed over to someone else.",
+      "Simple database operations still need someone who can write the query.",
     solution:
-      "End-to-end delivery: requirements, architecture, build, Dockerised deploy and support.",
+      "A backend that accepts an instruction in plain language and runs the matching CRUD operation.",
+  },
+  {
+    id: "agent-lab",
+    name: "Agent Lab",
+    year: "2026",
+    summary: "Three AI agents, in progress.",
+    description:
+      "A research RAG assistant, a data-analyst agent and a multi-agent report team, built on free-tier AI services. Work in progress.",
+    tags: ["AI agents", "RAG", "Python"],
+    accent: "from-brand-ink to-brand-cerise",
+    problem: "Learning how agents behave takes building them, not reading about them.",
+    solution: "Three small agents, each exploring a different pattern: retrieval, analysis and collaboration.",
   },
   {
     id: "expense-tracker",
     name: "Expense Tracker",
     year: "2023",
-    summary: "Full-stack MERN app for tracking personal spending.",
+    summary: "Full stack MERN app for tracking personal spending.",
     description:
-      "A full-stack expense tracker built during a 150-hour internship at Albania Lab. Handled the React front end and integrated it with an Express and Node.js API backed by MongoDB, covering authentication, CRUD for transactions and category-based summaries.",
+      "A full stack expense tracker built during a 150-hour internship at Albania Lab, on the MERN stack: a React front end integrated with an Express and Node.js API backed by MongoDB.",
     tags: ["React", "Node.js", "Express.js", "MongoDB"],
     accent: "from-brand-sand to-brand-cerise",
     problem: "Tracking personal spending across categories without living in a spreadsheet.",
-    solution: "A MERN app with authentication, transaction CRUD and category summaries.",
+    solution: "A MERN app with transaction CRUD and category summaries.",
   },
 ];
 
@@ -136,51 +146,35 @@ export type Experience = {
 
 export const experience: Experience[] = [
   {
-    role: "Full-Stack Developer",
+    role: "Full Stack Developer",
     company: "BIZ360",
-    period: "Mar. 2026 — Present",
+    period: "Mar. 2026 — Sep. 2026",
     location: "Tirana, AL",
     points: [
-      "Develop end-to-end features for client web applications, from React/Next.js (TypeScript) frontends through Node.js/NestJS backend services.",
-      "Design and implement REST APIs with NestJS, documented with Swagger, and model relational data in PostgreSQL.",
-      "Containerize services with Docker to keep development and deployment environments consistent across projects.",
-      "Build reusable component libraries with Redux Toolkit, Shadcn UI and Tailwind CSS, translating business requirements and UI/UX designs into maintainable code.",
-      "Drive performance optimization and UX improvements across client projects, including load-time and responsiveness gains.",
-      "Leverage AI-assisted development tools with structured prompting to accelerate debugging, code generation and evaluation of technical trade-offs.",
+      "Built and maintained full stack features for client projects: Node.js / NestJS services, a PostgreSQL data layer and React / Next.js interfaces.",
+      "Designed and documented REST APIs with Swagger / OpenAPI and integrated external and third-party services.",
+      "Traced data and performance issues on live projects from the browser to the SQL query; wrote queries, schemas and migrations.",
+      "Containerised applications with Docker; worked in a pull-request workflow with code review.",
     ],
   },
   {
-    role: "Full-Stack Developer",
-    company: "Freelance",
-    period: "2024 — Present",
-    location: "Remote",
-    points: [
-      "Deliver full-stack web applications for private clients using React/Next.js, Node.js, NestJS and PostgreSQL.",
-      "Handle the complete project lifecycle independently: requirements gathering, architecture, development, Dockerized deployment and post-launch support.",
-      "Manage client communication, timelines and scope directly, consistently delivering projects on schedule.",
-    ],
-  },
-  {
-    role: "Frontend Developer",
+    role: "Frontend Developer / Junior Software Developer",
     company: "MCN",
     period: "Dec. 2024 — Mar. 2026",
     location: "Tirana, AL",
     points: [
-      "Promoted to Junior Software Developer after a successful internship; developed and maintained production frontend applications with JavaScript, React and Next.js.",
-      "Collaborated with designers and backend developers in cross-functional teams to deliver high-quality features on schedule.",
-      "Wrote clean, reusable code aligned with best practices, participating in code reviews and agile ceremonies (sprint planning, standups, retrospectives).",
+      "Progressed from internship to junior developer; built and maintained production features in React, Next.js and TypeScript / JavaScript.",
+      "Implemented responsive interfaces and reusable components; integrated the frontend with backend APIs.",
+      "Worked in an Agile team with designers and backend developers: code reviews, sprint planning and stand-ups.",
     ],
   },
   {
-    role: "Web Developer — Intern",
+    role: "Web Developer Intern",
     company: "Albania Lab Sh.p.k",
     period: "Mar. 2023 — Jun. 2023",
     location: "Tirana, AL",
     points: [
-      "Completed a 150-hour internship as part of the university curriculum.",
-      "Worked on a full-stack Expense Tracker application using the MERN stack.",
-      "Focused on front-end development with React and back-end API integration with Express and Node.",
-      "Collaborated with mentors and followed agile-style development practices.",
+      "Built a full stack Expense Tracker on the MERN stack (MongoDB, Express.js, React, Node.js) during a 150-hour internship.",
     ],
   },
 ];
@@ -188,15 +182,12 @@ export const experience: Experience[] = [
 // Courses & training — rendered as its own section under Experience.
 export const courses: Experience[] = [
   {
-    role: "JavaScript Developer",
-    company: "SDA",
-    period: "Sep. 2022 — Mar. 2023",
+    role: "Web Development Program",
+    company: "SDA Protik",
+    period: "2022 — 2023",
     location: "Tirana, AL",
     points: [
-      "Completed an intensive 6-month web development program focused on real-world projects and group collaboration.",
-      "Gained strong foundations in HTML, CSS and core JavaScript (ES6+).",
-      "Built interactive front-end applications using React.js, including state management and routing.",
-      "Worked in teams to simulate real-life development environments, including version control with Git and GitHub.",
+      "HTML, CSS, JavaScript, React, Node.js and Express.js.",
     ],
   },
 ];
@@ -210,11 +201,10 @@ export const skills: SkillGroup[] = [
       "React",
       "Next.js",
       "TypeScript",
-      "JavaScript",
+      "JavaScript (ES6+)",
       "Redux Toolkit",
       "Tailwind CSS",
       "shadcn/ui",
-      "Material UI",
       "HTML5",
       "CSS3",
     ],
@@ -225,35 +215,26 @@ export const skills: SkillGroup[] = [
       "Node.js",
       "NestJS",
       "Express.js",
+      "Python",
       "REST APIs",
-      "PostgreSQL",
-      "SQL",
-      "MongoDB",
+      "Swagger / OpenAPI",
+      "Third-party integrations",
     ],
   },
   {
-    category: "DevOps & Tools",
+    category: "Databases",
+    items: ["PostgreSQL", "MySQL", "SQL", "MongoDB", "Supabase"],
+  },
+  {
+    category: "Tools & Practices",
     items: [
-      "Docker",
       "Git",
       "GitHub",
+      "Docker",
       "Postman",
-      "Swagger",
-      "Figma",
-      "VS Code",
-      "Trello",
-      "ClickUp",
-      "Slack",
-    ],
-  },
-  {
-    category: "Practices",
-    items: [
-      "Agile/Scrum",
-      "Code reviews",
-      "Responsive design",
-      "Performance optimization",
-      "AI-assisted development",
+      "Agile / Scrum",
+      "Code review",
+      "Linux / Bash (basics)",
     ],
   },
 ];
@@ -268,8 +249,20 @@ export const topSkills = (category: string, count: number) =>
 
 export const education = [
   {
-    school: "University of New York, Tirana",
-    degree: "B.Sc. Computer Science — GPA 3.57 / 4.0",
+    school: "Faculty of Defence and Security, Armed Forces Academy",
+    degree: "M.Sc. Computer Science & Artificial Intelligence",
+    period: "Nov. 2026 — Present",
+  },
+  {
+    school: "University of New York Tirana",
+    degree: "B.Sc. Computer Science — GPA 3.57 / 4.00",
     period: "Oct. 2021 — Jul. 2024",
   },
+];
+
+export const languages = [
+  "Albanian (native)",
+  "English (fluent)",
+  "Italian (beginner)",
+  "German (beginner)",
 ];

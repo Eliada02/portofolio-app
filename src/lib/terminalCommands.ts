@@ -78,7 +78,7 @@ export const COMMANDS: Command[] = [
     run: () => [
       {
         kind: "accent",
-        text: `${profile.name} — ${profile.role} @ ${profile.company}`,
+        text: `${profile.name} — ${profile.role} · ${profile.company}`,
       },
       ...out(profile.location, "", ...profile.bio),
     ],
