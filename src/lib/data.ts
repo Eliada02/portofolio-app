@@ -6,7 +6,10 @@
 export const profile = {
   name: "Eliada Salla",
   role: "Full Stack Developer",
-  company: "Open to work",
+  /** Current employer. Leave empty while between roles. */
+  company: "",
+  /** Shows the green "Open to work" status in place of the employer. */
+  openToWork: true,
   location: "Tirana, Albania",
   email: "eliada.salla@outlook.com",
   phone: "+355 69 340 6752",
@@ -31,7 +34,7 @@ export const profile = {
    * Path to a CV under public/, e.g. "/eliada-salla-cv.pdf". While this is
    * undefined the Download CV action is hidden rather than shipped broken.
    */
-  resume: undefined as string | undefined,
+  resume: "/eliada-salla-cv.pdf" as string | undefined,
   bio: [
     "Hi — I'm Eliada, a full stack developer with 2+ years of commercial experience building web applications with React, Next.js, TypeScript, Node.js, NestJS and PostgreSQL. I hold a B.Sc. in Computer Science from the University of New York Tirana and I'm currently pursuing an M.Sc. in Computer Science & Artificial Intelligence.",
     "I work across REST APIs, third-party integrations and Docker, and I like tracing a problem from the browser all the way down to the SQL query. I'm looking for a junior full stack role in Tirana or remote. This portfolio is built as a small macOS desktop — open the apps in the dock to explore my work.",
@@ -50,6 +53,11 @@ export const profile = {
     },
   ],
 };
+
+/** What follows the role in a one-line intro: availability, or the employer. */
+export const currentStatus = profile.openToWork
+  ? "Open to work"
+  : profile.company;
 
 /** How the copy addresses him — in greetings, placeholders and the boot log. */
 export const firstName = profile.name.split(" ")[0];
@@ -87,7 +95,7 @@ export const projects: Project[] = [
     description:
       "A personal portfolio that behaves like an operating system: a dock, draggable and resizable windows, a menu bar and a working terminal. Built with Next.js App Router, TypeScript, Tailwind CSS and shadcn/ui, with window state handled by a small global store.",
     tags: ["Next.js", "TypeScript", "Tailwind CSS", "shadcn/ui"],
-    repo: "https://github.com/Eliada02",
+    repo: "https://github.com/Eliada02/portofolio-app",
     accent: "from-brand-cerise to-brand-magenta",
     featured: true,
     problem:
@@ -103,7 +111,7 @@ export const projects: Project[] = [
     description:
       "A Go web service on AWS EC2 that turns plain-language instructions into MySQL CRUD operations via the OpenAI API and a code-generation model. Tested with Postman, with responses in about 4–7 seconds. The case study is on GitHub.",
     tags: ["Go", "Node.js", "MySQL", "AWS", "OpenAI API"],
-    repo: "https://github.com/Eliada02",
+    repo: "https://github.com/Eliada02/ai-as-backend-service",
     accent: "from-brand-magenta to-brand-ink",
     problem:
       "Simple database operations still need someone who can write the query.",
@@ -130,6 +138,7 @@ export const projects: Project[] = [
     description:
       "A full stack expense tracker built during a 150-hour internship at Albania Lab, on the MERN stack: a React front end integrated with an Express and Node.js API backed by MongoDB.",
     tags: ["React", "Node.js", "Express.js", "MongoDB"],
+    repo: "https://github.com/Eliada02/Expense-Tracker-Application",
     accent: "from-brand-sand to-brand-cerise",
     problem: "Tracking personal spending across categories without living in a spreadsheet.",
     solution: "A MERN app with transaction CRUD and category summaries.",

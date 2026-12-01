@@ -8,3 +8,11 @@
 [build.environment]
   # Match the local toolchain; Next 16 requires Node >= 20.9.
   NODE_VERSION = "22"
+
+# The generated link-preview image is exported without a file extension, so
+# Netlify can't infer its type. Crawlers (LinkedIn, WhatsApp) drop an image
+# that isn't served as one.
+[[headers]]
+  for = "/opengraph-image"
+  [headers.values]
+    Content-Type = "image/png"

@@ -2,7 +2,8 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { useOS } from "@/lib/store";
+import { useOS, type AppId } from "@/lib/store";
+import { APP_MAP } from "@/lib/apps";
 import { profile } from "@/lib/data";
 import { HelloMark, HELLO_DURATION } from "./HelloMark";
 import { AmbientBackdrop } from "./boot/AmbientBackdrop";
@@ -15,6 +16,14 @@ import { TouchIdButton, type UnlockPhase } from "./boot/TouchIdButton";
 const HOLD = 0.5;
 /** Time the unlocked state is held before the desktop takes over. */
 const HANDOFF_MS = 380;
+/** Set once someone has unlocked; later visits skip straight to the desktop. */
+const UNLOCKED_KEY = "portfolio-unlocked";
+
+/** `#projects`, `#contact`… — an app named in the URL, if it's a real one. */
+function appFromHash(): AppId | null {
+  const id = window.location.hash.slice(1);
+  return Object.hasOwn(APP_MAP, id) ? (id as AppId) : null;
+}
 
 export function BootScreen() {
   const setBooted = useOS((s) => s.setBooted);
@@ -29,12 +38,33 @@ export function BootScreen() {
     return () => clearTimeout(t);
   }, [reduced]);
 
+  // The intro is for a first visit. A returning visitor, or anyone following
+  // a link straight to an app (a CV pointing at #projects), lands on the
+  // desktop instead of sitting through it again.
+  useEffect(() => {
+    const target = appFromHash();
+    let returning = false;
+    try {
+      returning = localStorage.getItem(UNLOCKED_KEY) === "1";
+    } catch {
+      /* storage blocked — treat as a first visit */
+    }
+    if (!target && !returning) return;
+    setBooted(true);
+    openApp(target ?? "welcome");
+  }, [setBooted, openApp]);
+
   const scan = () => setPhase("scanning");
 
   /** Called when the sensor finishes reading. Stable, so the sensor's own
    *  scan timer isn't restarted by a re-render mid-read. */
   const unlock = useCallback(() => {
     setPhase("unlocked");
+    try {
+      localStorage.setItem(UNLOCKED_KEY, "1");
+    } catch {
+      /* nothing to do */
+    }
     setTimeout(() => {
       setBooted(true);
       setTimeout(() => openApp("welcome"), 400);
@@ -115,6 +145,18 @@ export function BootScreen() {
                 off to. Sand only grazes the floor; any more washes out. */}
             <div className="absolute inset-0 bg-[radial-gradient(90%_70%_at_18%_12%,#9f2b68_0%,transparent_60%),radial-gradient(85%_65%_at_86%_18%,#6b1f49_0%,transparent_58%),radial-gradient(110%_80%_at_50%_110%,#de3163_0%,transparent_60%)]" />
             <HelloMark />
+            {/* The click-anywhere skip is invisible, and unreachable from a
+                keyboard — this says it exists and gives it a focus target. */}
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                setGreeted(true);
+              }}
+              className="absolute bottom-6 right-6 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-xs font-medium text-white/80 backdrop-blur-md transition hover:bg-white/20 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
+            >
+              Skip intro
+            </button>
           </motion.div>
         )}
       </AnimatePresence>

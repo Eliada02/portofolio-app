@@ -5,7 +5,7 @@ import { Moon, Sun } from "lucide-react";
 import { motion } from "motion/react";
 import { APPS, APP_MAP, type AppMeta } from "@/lib/apps";
 import { useOS, type AppId } from "@/lib/store";
-import { profile } from "@/lib/data";
+import { currentStatus, profile } from "@/lib/data";
 import { useClock, formatDate, formatTime } from "@/lib/useClock";
 import { useTheme } from "@/lib/theme";
 import { useHomeReorder } from "@/lib/useHomeReorder";
@@ -119,7 +119,7 @@ export function HomeScreen({ onOpen }: { onOpen: (id: AppId) => void }) {
               {profile.name}
             </p>
             <p className="truncate text-xs text-foreground/65">
-              {profile.role} · {profile.company}
+              {profile.role} · {currentStatus}
             </p>
           </div>
 

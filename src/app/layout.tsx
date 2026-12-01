@@ -18,10 +18,27 @@ const geistMono = Geist_Mono({
   display: "swap",
 });
 
+const description =
+  "The portfolio of Eliada Salla, a Full Stack Developer working with React, Next.js, TypeScript, NestJS and PostgreSQL — presented as a macOS desktop. Open the apps to explore projects, experience and skills.";
+
 export const metadata: Metadata = {
-  title: "Eliada Salla — Portfolio",
-  description:
-    "The portfolio of Eliada Salla, a Full-Stack Developer working with React, Next.js, TypeScript, NestJS and PostgreSQL — presented as a macOS desktop. Open the apps to explore projects, experience and skills.",
+  // Resolves the generated opengraph-image to an absolute URL, which link
+  // previews (LinkedIn, WhatsApp, Slack) require.
+  metadataBase: new URL("https://eliada-salla.netlify.app"),
+  title: "Eliada Salla — Full Stack Developer",
+  description,
+  openGraph: {
+    type: "website",
+    url: "/",
+    siteName: "Eliada Salla",
+    title: "Eliada Salla — Full Stack Developer",
+    description,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Eliada Salla — Full Stack Developer",
+    description,
+  },
 };
 
 export const viewport: Viewport = {

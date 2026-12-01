@@ -2,7 +2,13 @@
 
 import { useState } from "react";
 import { BookUser, Link2, MapPin, UserRound } from "lucide-react";
-import { profile, education, languages, topSkills } from "@/lib/data";
+import {
+  profile,
+  currentStatus,
+  education,
+  languages,
+  topSkills,
+} from "@/lib/data";
 import { SocialIcon } from "@/components/BrandIcon";
 import { Avatar } from "@/components/Avatar";
 import { HeroActions } from "@/components/HeroActions";
@@ -36,8 +42,16 @@ function Overview() {
             <h1 className="text-xl font-semibold tracking-tight @sm:text-2xl">
               {profile.name}
             </h1>
-            <p className="text-sm text-muted-foreground @sm:text-base">
-              {profile.role} · {profile.company}
+            <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted-foreground @sm:text-base">
+              {profile.role}
+              {profile.openToWork ? (
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/12 px-2 py-0.5 text-xs font-medium text-emerald-700 dark:text-emerald-400">
+                  <span aria-hidden className="size-1.5 rounded-full bg-emerald-500" />
+                  {currentStatus}
+                </span>
+              ) : (
+                <> · {currentStatus}</>
+              )}
             </p>
           </div>
         </div>

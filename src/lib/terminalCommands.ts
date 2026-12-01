@@ -1,4 +1,10 @@
-import { profile, projects, skills, experience } from "@/lib/data";
+import {
+  currentStatus,
+  profile,
+  projects,
+  skills,
+  experience,
+} from "@/lib/data";
 import type { AppId } from "@/lib/store";
 import { setTheme, type Theme } from "@/lib/theme";
 
@@ -78,7 +84,7 @@ export const COMMANDS: Command[] = [
     run: () => [
       {
         kind: "accent",
-        text: `${profile.name} — ${profile.role} · ${profile.company}`,
+        text: `${profile.name} — ${profile.role} · ${currentStatus}`,
       },
       ...out(profile.location, "", ...profile.bio),
     ],
