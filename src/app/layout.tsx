@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Geist_Mono } from "next/font/google";
 import { THEME_INIT_SCRIPT } from "@/lib/theme";
+import { profile } from "@/lib/data";
 import "./globals.css";
 
 // Apple's San Francisco can't be shipped as a webfont. On Apple devices the
@@ -19,24 +20,27 @@ const geistMono = Geist_Mono({
 });
 
 const description =
-  "The portfolio of Eliada Salla, a Full Stack Developer working with React, Next.js, TypeScript, NestJS and PostgreSQL — presented as a macOS desktop. Open the apps to explore projects, experience and skills.";
+  `The portfolio of ${profile.name}, a ${profile.role} working with React, Next.js, TypeScript, NestJS and PostgreSQL — presented as a macOS desktop. Open the apps to explore projects, experience and skills.`;
+
+// Read from data.ts so the tab and link previews can't drift from the CV.
+const title = `${profile.name} — ${profile.role}`;
 
 export const metadata: Metadata = {
   // Resolves the generated opengraph-image to an absolute URL, which link
   // previews (LinkedIn, WhatsApp, Slack) require.
   metadataBase: new URL("https://eliada-salla.netlify.app"),
-  title: "Eliada Salla — Full Stack Developer",
+  title,
   description,
   openGraph: {
     type: "website",
     url: "/",
     siteName: "Eliada Salla",
-    title: "Eliada Salla — Full Stack Developer",
+    title,
     description,
   },
   twitter: {
     card: "summary_large_image",
-    title: "Eliada Salla — Full Stack Developer",
+    title,
     description,
   },
 };

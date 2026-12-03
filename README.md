@@ -1,6 +1,6 @@
 # Portfolio — Eliada Salla
 
-**Full Stack Developer building web applications end to end — from React interfaces to PostgreSQL queries.**
+**Junior Full-Stack Developer building web applications end to end — from React interfaces to NestJS APIs and PostgreSQL.**
 
 An interactive CV, built as a miniature macOS desktop that runs in the browser.
 
@@ -253,5 +253,5 @@ is no server runtime: the whole app is client components over a single route.
 
 ---
 
-Built by [Eliada Salla](https://github.com/Eliada02) — Full-Stack Developer,
+Built by [Eliada Salla](https://github.com/Eliada02) — Junior Full-Stack Developer,
 Tirana, Albania.

@@ -5,7 +5,7 @@
 
 export const profile = {
   name: "Eliada Salla",
-  role: "Full Stack Developer",
+  role: "Junior Full-Stack Developer",
   /** Current employer. Leave empty while between roles. */
   company: "",
   /** Shows the green "Open to work" status in place of the employer. */
@@ -26,18 +26,18 @@ export const profile = {
    * anything, and 51% is where the face sits.
    */
   photoPosition: "51% 50%",
-  tagline: "Full stack developer building web apps with React, Next.js, NestJS and PostgreSQL.",
+  tagline: "Junior full-stack developer building web products end to end — React and Next.js on the front, NestJS and PostgreSQL behind them.",
   /** The one-line value proposition, used as the hero headline. */
   headline:
-    "Full Stack Developer building web applications end to end — from React interfaces to PostgreSQL queries.",
+    "Junior Full-Stack Developer building web applications end to end — from React interfaces to NestJS APIs and PostgreSQL.",
   /**
    * Path to a CV under public/, e.g. "/eliada-salla-cv.pdf". While this is
    * undefined the Download CV action is hidden rather than shipped broken.
    */
   resume: "/eliada-salla-cv.pdf" as string | undefined,
   bio: [
-    "Hi — I'm Eliada, a full stack developer with 2+ years of commercial experience building web applications with React, Next.js, TypeScript, Node.js, NestJS and PostgreSQL. I hold a B.Sc. in Computer Science from the University of New York Tirana and I'm currently pursuing an M.Sc. in Computer Science & Artificial Intelligence.",
-    "I work across REST APIs, third-party integrations and Docker, and I like tracing a problem from the browser all the way down to the SQL query. I'm looking for a junior full stack role in Tirana or remote. This portfolio is built as a small macOS desktop — open the apps in the dock to explore my work.",
+    "Hi — I'm Eliada, a junior full-stack developer with about two years of commercial experience across frontend, backend and full stack work, with React, Next.js, TypeScript, Node.js, NestJS and PostgreSQL. I hold a B.Sc. in Computer Science from the University of New York Tirana and I'm currently pursuing an M.Sc. in Computer Science & Artificial Intelligence, building AI agents on the side.",
+    "I work across REST APIs, third-party integrations and Docker, and I like tracing a problem from the browser all the way down to the SQL query. I'm looking for a junior full-stack role in Tirana or remote, ideally with room to grow into AI features. This portfolio is built as a small macOS desktop — open the apps in the dock to explore my work.",
   ],
   socials: [
     { label: "GitHub", url: "https://github.com/Eliada02", handle: "@Eliada02" },
@@ -59,7 +59,7 @@ export const currentStatus = profile.openToWork
   ? "Open to work"
   : profile.company;
 
-/** How the copy addresses him — in greetings, placeholders and the boot log. */
+/** How the copy addresses Eliada — in greetings, placeholders and the boot log. */
 export const firstName = profile.name.split(" ")[0];
 
 export type Project = {
