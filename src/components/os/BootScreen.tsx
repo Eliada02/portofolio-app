@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { FileText, LayoutGrid } from "lucide-react";
 import { useOS, type AppId } from "@/lib/store";
 import { useTour } from "@/lib/tour";
 import { APP_MAP } from "@/lib/apps";
@@ -19,6 +20,9 @@ const HOLD = 0.5;
 const HANDOFF_MS = 380;
 /** Set once someone has unlocked; later visits skip straight to the desktop. */
 const UNLOCKED_KEY = "portfolio-unlocked";
+
+const QUICK_ACTION =
+  "inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3.5 py-2 text-xs font-medium text-white/85 backdrop-blur-md transition hover:bg-white/20 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70";
 
 /** `#projects`, `#contact`… — an app named in the URL, if it's a real one. */
 function appFromHash(): AppId | null {
@@ -77,11 +81,29 @@ export function BootScreen() {
     }, HANDOFF_MS);
   }, [setBooted]);
 
+  /**
+   * The quick path, for a visitor with thirty seconds: straight to the
+   * desktop with START HERE open, no scan and no guide. The tour is still one
+   * click away inside that window.
+   */
+  const skipToDesktop = useCallback(() => {
+    try {
+      localStorage.setItem(UNLOCKED_KEY, "1");
+    } catch {
+      /* nothing to do */
+    }
+    setBooted(true);
+    openApp("welcome");
+  }, [setBooted, openApp]);
+
   // Enter / Space unlock too — a login screen that only takes a click is not
   // reachable from a keyboard.
   useEffect(() => {
     if (!greeted || phase !== "idle") return;
     const onKey = (e: KeyboardEvent) => {
+      // A focused link or button handles its own Enter / Space — the quick
+      // actions below must not start a scan instead of doing their job.
+      if ((e.target as HTMLElement | null)?.closest?.("a, button")) return;
       if (e.key === "Enter" || e.key === " ") {
         e.preventDefault();
         setPhase("scanning");
@@ -126,6 +148,30 @@ export function BootScreen() {
 
           <div className="relative mt-2">
             <TouchIdButton phase={phase} onScan={scan} onComplete={unlock} />
+          </div>
+
+          {/* The quick path. The lock screen is theatre; a recruiter who only
+              wants the facts shouldn't have to sit through it. */}
+          <div className="relative flex flex-wrap items-center justify-center gap-2">
+            <button
+              type="button"
+              onClick={skipToDesktop}
+              className={QUICK_ACTION}
+            >
+              <LayoutGrid className="size-3.5 shrink-0" />
+              Skip to desktop
+            </button>
+            {profile.resume && (
+              <a
+                href={profile.resume}
+                target="_blank"
+                rel="noopener"
+                className={QUICK_ACTION}
+              >
+                <FileText className="size-3.5 shrink-0" />
+                View CV (PDF)
+              </a>
+            )}
           </div>
         </div>
 

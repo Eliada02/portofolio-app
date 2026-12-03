@@ -31,6 +31,12 @@ macOS Sequoia lock screen: an animated mesh-gradient wallpaper, your avatar
 orbited by the stack, a live menu bar, a typewriter boot log, and a Touch ID
 sensor to unlock.
 
+Not everyone has time for the theatre, so the lock screen also offers a
+**Skip to desktop** and a **View CV (PDF)** — the facts are one click away
+from the very first screen. The guided tour that greets first-time visitors
+waits for **Next** before opening anything, and its voice stays off until
+the visitor turns it on.
+
 ### Apps
 
 | App | What's inside |

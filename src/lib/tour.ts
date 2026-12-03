@@ -304,7 +304,9 @@ export const useTour = create<TourStore>((set, get) => ({
   active: false,
   lang: "en",
   index: 0,
-  voice: true,
+  // Off until the visitor turns it on: a page that talks unprompted is
+  // unwelcome in an office, and autoplaying audio is easy to resent.
+  voice: false,
   start: (lang) => {
     const l = lang ?? detectLang();
     // A clear stage: whatever was open goes to the Dock, and nothing opens
