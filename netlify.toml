@@ -16,3 +16,11 @@
   for = "/opengraph-image"
   [headers.values]
     Content-Type = "image/png"
+
+# The export writes the CV page as cv.html next to a cv/ folder of navigation
+# payloads. Serve the page for /cv explicitly rather than rely on Netlify
+# preferring cv.html over a folder with no index.html in it.
+[[redirects]]
+  from = "/cv"
+  to = "/cv.html"
+  status = 200

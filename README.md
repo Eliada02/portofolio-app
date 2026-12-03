@@ -32,8 +32,8 @@ orbited by the stack, a live menu bar, a typewriter boot log, and a Touch ID
 sensor to unlock.
 
 Not everyone has time for the theatre, so the lock screen also offers a
-**Skip to desktop** and a **View CV (PDF)** — the facts are one click away
-from the very first screen. The guided tour that greets first-time visitors
+**Skip to desktop** and a **View CV** — the facts are one click away from
+the very first screen. The guided tour that greets first-time visitors
 waits for **Next** before opening anything, and its voice stays off until
 the visitor turns it on.
 
@@ -93,8 +93,11 @@ src/
     layout.tsx              fonts, metadata, pre-paint theme script
     globals.css             palette, Sequoia materials, rim + elevation utilities
     icon.svg                tab icon
+    cv/page.tsx             the CV as one server-rendered page — for search engines and print
+    robots.ts, sitemap.ts   crawl rules and the sitemap, written at build time
   lib/
     data.ts                 ← all CV content lives here, and nowhere else
+    site.ts                 site URL, title and schema.org JSON-LD, built from data.ts
     apps.tsx                the app registry: id, name, icon art, component
     desktopItems.ts         what sits on the desktop (apps, folders, aliases)
     store.ts                zustand: window geometry, z-order, system state
@@ -208,7 +211,7 @@ npm run dev      # http://localhost:3000
 npm run build    # static export into out/
 npm run lint
 npm run typecheck
-npm test         # Vitest: terminal, tour, guide layout, contact links
+npm test         # Vitest: terminal, tour, guide layout, contact links, SEO data
 ```
 
 CI (`.github/workflows/ci.yml`) runs lint, typecheck, tests and the static

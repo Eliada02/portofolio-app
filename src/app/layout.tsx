@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Inter, Geist_Mono } from "next/font/google";
 import { THEME_INIT_SCRIPT } from "@/lib/theme";
 import { profile } from "@/lib/data";
+import { SITE_TITLE, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 // Apple's San Francisco can't be shipped as a webfont. On Apple devices the
@@ -23,18 +24,20 @@ const description =
   `The portfolio of ${profile.name}, a ${profile.role} working with React, Next.js, TypeScript, NestJS and PostgreSQL — presented as a macOS desktop. Open the apps to explore projects, experience and skills.`;
 
 // Read from data.ts so the tab and link previews can't drift from the CV.
-const title = `${profile.name} — ${profile.role}`;
+const title = SITE_TITLE;
 
 export const metadata: Metadata = {
   // Resolves the generated opengraph-image to an absolute URL, which link
   // previews (LinkedIn, WhatsApp, Slack) require.
-  metadataBase: new URL("https://eliada-salla.netlify.app"),
+  metadataBase: new URL(SITE_URL),
   title,
   description,
+  authors: [{ name: profile.name, url: SITE_URL }],
+  creator: profile.name,
   openGraph: {
     type: "website",
     url: "/",
-    siteName: "Eliada Salla",
+    siteName: profile.name,
     title,
     description,
   },

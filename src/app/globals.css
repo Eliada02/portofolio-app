@@ -322,3 +322,14 @@
     }
   }
 }
+
+/* The desktop locks <html> and <body> to the viewport. A printed page (the
+   /cv route) needs its natural height, or everything past the first screen
+   is cut off. */
+@media print {
+  html,
+  body {
+    height: auto !important;
+    overflow: visible !important;
+  }
+}

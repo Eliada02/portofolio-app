@@ -161,17 +161,12 @@ export function BootScreen() {
               <LayoutGrid className="size-3.5 shrink-0" />
               Skip to desktop
             </button>
-            {profile.resume && (
-              <a
-                href={profile.resume}
-                target="_blank"
-                rel="noopener"
-                className={QUICK_ACTION}
-              >
-                <FileText className="size-3.5 shrink-0" />
-                View CV (PDF)
-              </a>
-            )}
+            {/* The CV as a plain page, with the PDF one click on. It is
+                also the crawlable link from this page to /cv. */}
+            <a href="/cv" className={QUICK_ACTION}>
+              <FileText className="size-3.5 shrink-0" />
+              View CV
+            </a>
           </div>
         </div>
 
