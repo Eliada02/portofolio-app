@@ -72,7 +72,7 @@ export type Project = {
   link?: string;
   repo?: string;
   accent: string; // tailwind gradient classes
-  /** Spans the full width of the bento grid — reserve it for one project. */
+  /** Spans the full width of the bento grid — reserve it for the lead work. */
   featured?: boolean;
   /**
    * Path under public/, e.g. "/shots/ekonomisti-bot.png". Without one the
@@ -87,6 +87,21 @@ export type Project = {
 };
 
 export const projects: Project[] = [
+  {
+    id: "deutsch-trainer",
+    name: "Deutsch Trainer",
+    year: "2026",
+    summary: "An AI-powered German course for Albanian speakers, levels A1–A2.",
+    description:
+      "A web app for Albanian speakers learning German, where AI corrects mistakes and explains them in Albanian. A FastAPI backend handles user accounts with PBKDF2-hashed passwords and per-user progress in SQLite; learners choose between Google Gemini and Claude, and AI requests are rate-limited. Six practice modes — vocabulary, grammar, translation, role-play conversations, mistake review and progress stats — plus neural German pronunciation with edge-tts, cached on the server so each clip is generated only once. Responsive, installable as a PWA, with a guided tutorial and a daily culture fact and word from the German-speaking countries.",
+    tags: ["Python", "FastAPI", "SQLite", "JavaScript", "PWA", "Gemini API", "Claude API"],
+    accent: "from-brand-magenta to-brand-cerise",
+    featured: true,
+    problem:
+      "Albanian speakers learning German rarely get feedback in their own language.",
+    solution:
+      "AI corrects every answer and explains the mistake in Albanian, across six practice modes.",
+  },
   {
     id: "desktop-portfolio",
     name: "Desktop Portfolio",
@@ -231,6 +246,7 @@ export const skills: SkillGroup[] = [
       "shadcn/ui",
       "HTML5",
       "CSS3",
+      "PWA",
     ],
   },
   {
@@ -239,6 +255,7 @@ export const skills: SkillGroup[] = [
       "Node.js",
       "NestJS",
       "Express.js",
+      "FastAPI",
       "Python",
       "REST APIs",
       "Swagger / OpenAPI",
@@ -247,12 +264,13 @@ export const skills: SkillGroup[] = [
   },
   {
     category: "Databases",
-    items: ["PostgreSQL", "MySQL", "SQL", "MongoDB", "Supabase"],
+    items: ["PostgreSQL", "MySQL", "SQL", "SQLite", "MongoDB", "Supabase"],
   },
   {
-    // Backed by the B.Sc. thesis (OpenAI API) and Agent Lab (RAG, agents).
+    // Backed by the B.Sc. thesis (OpenAI API), Deutsch Trainer (Gemini,
+    // Claude) and Agent Lab (RAG, agents).
     category: "AI",
-    items: ["OpenAI API", "RAG", "AI agents", "Python"],
+    items: ["OpenAI API", "Gemini API", "Claude API", "RAG", "AI agents", "Python"],
   },
   {
     category: "Tools & Practices",

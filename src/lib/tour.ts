@@ -84,6 +84,10 @@ const ROLE_SUMMARY: Record<string, { en: string; sq: string }> = {
 
 /** Keyed by `projects[].id`. */
 const PROJECT_SUMMARY: Record<string, { en: string; sq: string }> = {
+  "deutsch-trainer": {
+    en: "A German-learning web app for Albanian speakers: AI corrects mistakes and explains them in Albanian, with user accounts, progress tracking and neural pronunciation. Built with FastAPI and installable as a PWA.",
+    sq: "Një aplikacion web për shqipfolësit që mësojnë gjermanisht: AI korrigjon gabimet dhe i shpjegon në shqip, me llogari përdoruesish, ndjekje të progresit dhe shqiptim me zë neural. I ndërtuar me FastAPI dhe i instalueshëm si PWA.",
+  },
   "desktop-portfolio": {
     en: "This portfolio: an interactive macOS-style desktop built with Next.js, TypeScript and Tailwind CSS.",
     sq: "Ky portofol: një desktop interaktiv në stilin e macOS, i ndërtuar me Next.js, TypeScript dhe Tailwind CSS.",

@@ -30,6 +30,11 @@ import {
   siPython,
   siTelegram,
   siGooglesheets,
+  siFastapi,
+  siSqlite,
+  siPwa,
+  siGooglegemini,
+  siClaude,
 } from "simple-icons";
 import { EXTRA_BRANDS } from "./brand-paths";
 
@@ -72,6 +77,11 @@ const BRANDS: Record<string, Brand> = {
   Python: siPython,
   Telegram: siTelegram,
   "Google Sheets": siGooglesheets,
+  FastAPI: siFastapi,
+  SQLite: siSqlite,
+  PWA: siPwa,
+  "Gemini API": siGooglegemini,
+  "Claude API": siClaude,
   Slack: EXTRA_BRANDS.slack,
   LinkedIn: EXTRA_BRANDS.linkedin,
   "VS Code": EXTRA_BRANDS.visualstudiocode,
