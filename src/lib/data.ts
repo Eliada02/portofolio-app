@@ -235,6 +235,11 @@ export const skills: SkillGroup[] = [
     items: ["PostgreSQL", "MySQL", "SQL", "MongoDB", "Supabase"],
   },
   {
+    // Backed by the B.Sc. thesis (OpenAI API) and Agent Lab (RAG, agents).
+    category: "AI",
+    items: ["OpenAI API", "RAG", "AI agents", "Python"],
+  },
+  {
     category: "Tools & Practices",
     items: [
       "Git",
@@ -268,6 +273,14 @@ export const education = [
     period: "Oct. 2021 — Jul. 2024",
   },
 ];
+
+/**
+ * Interests around the work — side projects, communities, what you read or
+ * build for fun. The guided tour gives these their own step once the list
+ * has anything in it; while it's empty the step is skipped.
+ * Example: { en: "building AI agents", sq: "ndërtimi i agjentëve AI" }
+ */
+export const interests: { en: string; sq: string }[] = [];
 
 export const languages = [
   "Albanian (native)",

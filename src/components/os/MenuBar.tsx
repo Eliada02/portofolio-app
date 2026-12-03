@@ -54,7 +54,7 @@ export function MenuBar() {
     // The bar is the container; `Menubar.Root` holds only the menus. A
     // role="menubar" element may contain menu items and nothing else, so the
     // clock, the indicators and the backdrop all stay outside it.
-    <div className="fixed inset-x-0 top-0 z-9999 flex h-7 items-center justify-between gap-2 px-2 text-[13px] text-white sm:px-3">
+    <div data-guide-obstacle className="fixed inset-x-0 top-0 z-9999 flex h-7 items-center justify-between gap-2 px-2 text-[13px] text-white sm:px-3">
       {/* Chrome material: darker than the panels, so the bar reads as system
           UI rather than as another floating window. */}
       <div

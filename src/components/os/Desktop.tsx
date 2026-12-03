@@ -7,6 +7,7 @@ import { MenuBar } from "./MenuBar";
 import { SquircleDefs } from "./AppIcon";
 import { DesktopIcons } from "./DesktopIcons";
 import { FirstRunTip } from "./FirstRunTip";
+import { Guide } from "./Guide";
 import { Dock } from "./Dock";
 import { Window } from "./Window";
 import { BootScreen } from "./BootScreen";
@@ -94,6 +95,7 @@ function DesktopShell() {
 
       <Dock />
       <FirstRunTip />
+      <Guide variant="desktop" />
     </>
   );
 }

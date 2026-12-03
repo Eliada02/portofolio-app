@@ -1,9 +1,10 @@
 "use client";
 
-import { MousePointerClick, PanelBottom } from "lucide-react";
+import { MousePointerClick, PanelBottom, Sparkles } from "lucide-react";
 import { profile } from "@/lib/data";
 import { APPS } from "@/lib/apps";
 import { useOS, type AppId } from "@/lib/store";
+import { useTour } from "@/lib/tour";
 import { useIsMobile } from "@/lib/useMediaQuery";
 import { Avatar } from "@/components/Avatar";
 import { AppIcon } from "@/components/os/AppIcon";
@@ -32,6 +33,7 @@ const APP_BLURB: Partial<Record<AppId, string>> = {
  */
 export function WelcomeApp() {
   const openApp = useOS((s) => s.openApp);
+  const startTour = useTour((s) => s.start);
   const isMobile = useIsMobile();
 
   const howTo = isMobile
@@ -65,6 +67,22 @@ export function WelcomeApp() {
           {howTo.icon}
           <p className="min-w-0">{howTo.text}</p>
         </div>
+
+        <button
+          type="button"
+          onClick={() => startTour()}
+          className="mt-5 flex w-full items-center gap-3 rounded-xl border border-primary/30 bg-primary/10 p-3 text-left transition hover:bg-primary/15 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        >
+          <span className="grid size-9 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground">
+            <Sparkles className="size-4" />
+          </span>
+          <span className="min-w-0">
+            <span className="block text-sm font-semibold">Më prezanto · Take the tour</span>
+            <span className="block text-xs text-muted-foreground">
+              A guide walks you through everything, in Albanian or English, with optional voice.
+            </span>
+          </span>
+        </button>
 
         <HeroActions size="lg" className="mt-5" />
 

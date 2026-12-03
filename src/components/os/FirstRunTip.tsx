@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Lightbulb, X } from "lucide-react";
 import { useIsTouch } from "@/lib/useMediaQuery";
+import { useTour } from "@/lib/tour";
 
 const SEEN_KEY = "portfolio-tip-seen";
 /** Long enough to read twice, short enough not to linger. */
@@ -23,6 +24,8 @@ const DELAY_MS = 900;
 export function FirstRunTip() {
   const [open, setOpen] = useState(false);
   const isTouch = useIsTouch();
+  // The guide already explains the desktop; two voices at once is noise.
+  const touring = useTour((s) => s.active);
 
   useEffect(() => {
     let seen = false;
@@ -51,7 +54,7 @@ export function FirstRunTip() {
 
   return (
     <AnimatePresence>
-      {open && (
+      {open && !touring && (
         <motion.div
           // Notifications slide in from the trailing edge on macOS.
           initial={{ opacity: 0, x: 40, scale: 0.96 }}

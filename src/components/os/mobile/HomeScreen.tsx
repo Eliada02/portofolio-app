@@ -111,7 +111,7 @@ export function HomeScreen({ onOpen }: { onOpen: (id: AppId) => void }) {
   return (
     <div className="relative flex h-full flex-col px-6 pb-3 pt-4">
       {/* Widget */}
-      <div className="material-thin rim relative rounded-3xl p-4 shadow-lg">
+      <div data-guide-obstacle="home" className="material-thin rim relative rounded-3xl p-4 shadow-lg">
         <div className="flex items-center gap-3">
           <Avatar className="size-11 shrink-0 rounded-full ring-1 ring-white/25" />
           <div className="min-w-0">
@@ -166,6 +166,7 @@ export function HomeScreen({ onOpen }: { onOpen: (id: AppId) => void }) {
       {/* App grid */}
       <div
         ref={gridRef}
+        data-guide-obstacle="home"
         role="list"
         className="mt-6 grid grid-cols-4 gap-x-4 gap-y-5"
       >
@@ -195,12 +196,13 @@ export function HomeScreen({ onOpen }: { onOpen: (id: AppId) => void }) {
       </div>
 
       {/* Page indicator — one page, so one dot. */}
-      <div className="mt-auto flex justify-center gap-1.5 pb-3">
+      <div data-guide-obstacle="home" className="mt-auto flex justify-center gap-1.5 pb-3">
         <span className="size-1.5 rounded-full bg-foreground/70" />
       </div>
 
       {/* Dock */}
       <div
+        data-guide-obstacle="home"
         className={`material-thin rim grid grid-cols-4 gap-4 rounded-3xl px-3 py-2.5 transition-opacity ${
           editing ? "pointer-events-none opacity-40" : ""
         }`}

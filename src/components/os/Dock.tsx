@@ -119,6 +119,7 @@ export function Dock() {
       <motion.div
         onMouseMove={(e) => magnify && mouseX.set(e.clientX)}
         onMouseLeave={() => mouseX.set(Infinity)}
+        data-guide-obstacle
         role="toolbar"
         aria-label="Dock"
         className="material-thin rim pointer-events-auto flex max-w-full items-end gap-1.5 overflow-x-auto rounded-[22px] px-2 pb-1.5 pt-2 elevate-panel [scrollbar-width:none] sm:gap-2.5 sm:px-3 [&::-webkit-scrollbar]:hidden"

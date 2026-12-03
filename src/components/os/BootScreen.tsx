@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useOS, type AppId } from "@/lib/store";
+import { useTour } from "@/lib/tour";
 import { APP_MAP } from "@/lib/apps";
 import { profile } from "@/lib/data";
 import { HelloMark, HELLO_DURATION } from "./HelloMark";
@@ -51,7 +52,10 @@ export function BootScreen() {
     }
     if (!target && !returning) return;
     setBooted(true);
-    openApp(target ?? "welcome");
+    // A deep link gets exactly the app it names; otherwise the guide comes
+    // out to present the portfolio, in place of the START HERE window.
+    if (target) openApp(target);
+    else useTour.getState().start();
   }, [setBooted, openApp]);
 
   const scan = () => setPhase("scanning");
@@ -67,9 +71,11 @@ export function BootScreen() {
     }
     setTimeout(() => {
       setBooted(true);
-      setTimeout(() => openApp("welcome"), 400);
+      // The guide makes the entrance instead of a START HERE window. The
+      // unlock click counts as the user gesture browsers want before speech.
+      useTour.getState().start();
     }, HANDOFF_MS);
-  }, [setBooted, openApp]);
+  }, [setBooted]);
 
   // Enter / Space unlock too — a login screen that only takes a click is not
   // reachable from a keyboard.

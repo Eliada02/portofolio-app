@@ -274,3 +274,16 @@ function DrawnPortrait({ className }: { className: string }) {
     </svg>
   );
 }
+
+/**
+ * The portrait's palette and hair geometry, shared with the full-body guide
+ * character so the two read as the same person. Coordinates are in the
+ * portrait's 120-unit space.
+ */
+export const PORTRAIT = {
+  colors: C,
+  hairBack: HAIR_BACK,
+  hairCoils: HAIR_COILS,
+  hairRim: HAIR_RIM,
+  hairFringe: HAIR_FRINGE,
+};

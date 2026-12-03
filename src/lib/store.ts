@@ -90,7 +90,7 @@ export const frontmostWindow = (windows: WindowState[]) =>
 export const lastMinimizedWindow = (windows: WindowState[]) =>
   topmost(windows, true);
 
-const DEFAULT_SIZE: Record<AppId, { width: number; height: number }> = {
+export const DEFAULT_SIZE: Record<AppId, { width: number; height: number }> = {
   about: { width: 720, height: 520 },
   projects: { width: 860, height: 600 },
   experience: { width: 720, height: 560 },

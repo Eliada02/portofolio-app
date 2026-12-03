@@ -7,6 +7,9 @@ import { APP_MAP } from "@/lib/apps";
 import { StatusBar } from "./StatusBar";
 import { HomeScreen } from "./HomeScreen";
 import { MobileSheet } from "./MobileSheet";
+import { Guide } from "../Guide";
+import { useTour } from "@/lib/tour";
+import { mobileGuideReserve } from "@/lib/guideLayout";
 import { motion } from "motion/react";
 
 /** Past either of these, a drag up from the bottom bar counts as "open". */
@@ -35,6 +38,10 @@ export function MobileShell() {
   const backgrounded = lastMinimizedWindow(windows);
 
   const meta = active ? APP_MAP[active.id] : null;
+  // While the guide is presenting, an app sheet stops short of the bottom so
+  // the guide has a strip of its own instead of covering the app.
+  const touring = useTour((s) => s.active);
+  const guideReserve = touring && meta ? mobileGuideReserve() : 0;
   const Content = meta?.Component;
 
   return (
@@ -52,7 +59,12 @@ export function MobileShell() {
           <HomeScreen onOpen={openApp} />
         </motion.div>
 
-        <MobileSheet open={!!meta} title={meta?.name ?? ""} onDismiss={goHome}>
+        <MobileSheet
+          open={!!meta}
+          title={meta?.name ?? ""}
+          onDismiss={goHome}
+          bottomInset={guideReserve}
+        >
           {Content && <Content />}
         </MobileSheet>
       </div>
@@ -63,6 +75,10 @@ export function MobileShell() {
         reopenLabel={backgrounded ? APP_MAP[backgrounded.id].name : null}
         onReopen={() => backgrounded && focusApp(backgrounded.id)}
       />
+
+      {/* The launcher would sit over an open sheet's content, so it only
+          shows on the home screen; a running tour stays up regardless. */}
+      <Guide variant="mobile" showLauncher={!meta} />
     </div>
   );
 }
@@ -90,7 +106,7 @@ function HomeIndicator({
   const draggable = active || canReopen;
 
   return (
-    <div className="relative z-30 flex h-10 shrink-0 flex-col items-center justify-end gap-1 pb-[max(0.35rem,env(safe-area-inset-bottom))]">
+    <div data-guide-obstacle className="relative z-30 flex h-10 shrink-0 flex-col items-center justify-end gap-1 pb-[max(0.35rem,env(safe-area-inset-bottom))]">
       {canReopen && (
         <motion.span
           aria-hidden

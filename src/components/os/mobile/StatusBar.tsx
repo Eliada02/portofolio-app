@@ -17,7 +17,7 @@ export function StatusBar() {
   const wifi = useOS((s) => s.wifi);
 
   return (
-    <div className="relative z-30 flex h-11 shrink-0 items-center justify-between px-6 pt-[env(safe-area-inset-top)] text-[13px] font-semibold text-foreground drop-shadow-sm">
+    <div data-guide-obstacle className="relative z-30 flex h-11 shrink-0 items-center justify-between px-6 pt-[env(safe-area-inset-top)] text-[13px] font-semibold text-foreground drop-shadow-sm">
       <span className="tabular-nums" suppressHydrationWarning>
         {formatTime(now)}
       </span>

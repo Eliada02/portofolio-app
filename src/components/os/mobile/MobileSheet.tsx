@@ -8,6 +8,8 @@ export interface MobileSheetProps {
   /** Shown in the sheet's nav bar and used as its accessible name. */
   title: string;
   onDismiss: () => void;
+  /** Space left free under the sheet, in px — the guide stands there. */
+  bottomInset?: number;
   children: React.ReactNode;
 }
 
@@ -36,6 +38,7 @@ export function MobileSheet({
   open,
   title,
   onDismiss,
+  bottomInset = 0,
   children,
 }: MobileSheetProps) {
   const dragControls = useDragControls();
@@ -88,7 +91,8 @@ export function MobileSheet({
                 onDismiss();
               }
             }}
-            className="absolute inset-x-0 bottom-0 top-3 z-20 flex flex-col overflow-hidden rounded-t-[2.25rem] bg-background shadow-[0_-8px_40px_-8px_rgb(0_0_0/0.45)]"
+            style={{ bottom: bottomInset }}
+            className={`absolute inset-x-0 top-3 z-20 flex flex-col overflow-hidden ${bottomInset ? "rounded-[2.25rem]" : "rounded-t-[2.25rem]"} bg-background shadow-[0_-8px_40px_-8px_rgb(0_0_0/0.45)]`}
           >
             {/* Header — the whole strip is the drag surface. */}
             <div
