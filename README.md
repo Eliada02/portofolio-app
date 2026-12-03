@@ -231,17 +231,16 @@ education and skills all come from that file.
 | Change what's on the desktop | `src/lib/desktopItems.ts` |
 | Recolour everything | The three brand hexes at the top of `src/app/globals.css` |
 
-### Not yet supplied
+### Degrading gracefully
 
-These are wired but waiting on assets — each is a one-line change once the file
-exists, and each degrades gracefully in the meantime rather than shipping
-broken:
+Each optional asset is a one-line change in `data.ts`, and each degrades
+cleanly when it's missing rather than shipping broken:
 
-- **`profile.photo`** — the avatar falls back to a drawn SVG portrait.
-- **`profile.resume`** — the Download CV button is hidden.
-- **`project.screenshot`** — cards paint the project's accent gradient inside
-  the browser frame. The frame reserves a fixed `16/10` box, so adding a
-  screenshot causes **no layout shift**.
+- **`profile.photo`** — without one, the avatar falls back to a drawn SVG portrait.
+- **`profile.resume`** — without one, every Download / View CV action is hidden.
+- **`project.screenshot`** — without one, cards paint the project's accent
+  gradient inside the browser frame. The frame reserves a fixed `16/10` box,
+  so adding a screenshot causes **no layout shift**.
 
 ---
 
