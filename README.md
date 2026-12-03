@@ -207,7 +207,12 @@ npm run dev      # http://localhost:3000
 ```bash
 npm run build    # static export into out/
 npm run lint
+npm run typecheck
+npm test         # Vitest: terminal, tour, guide layout, contact links
 ```
+
+CI (`.github/workflows/ci.yml`) runs lint, typecheck, tests and the static
+build on every push to `main` and every pull request.
 
 ---
 
