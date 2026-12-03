@@ -77,7 +77,7 @@ export function WelcomeApp() {
             <Sparkles className="size-4" />
           </span>
           <span className="min-w-0">
-            <span className="block text-sm font-semibold">Më prezanto · Take the tour</span>
+            <span className="block text-sm font-semibold">Take the guided tour</span>
             <span className="block text-xs text-muted-foreground">
               A guide walks you through everything, in Albanian or English, with optional voice.
             </span>

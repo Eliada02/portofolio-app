@@ -19,7 +19,6 @@ import {
   ChevronLeft,
   ChevronRight,
   Download,
-  Sparkles,
   Volume2,
   VolumeX,
   X,
@@ -83,7 +82,7 @@ const UI = {
 
 export interface GuideProps {
   variant: "desktop" | "mobile";
-  /** Whether the "Më prezanto" launcher may show while no tour is running. */
+  /** Whether the "Portfolio tour" launcher may show while no tour is running. */
   showLauncher?: boolean;
 }
 
@@ -141,22 +140,17 @@ function Launcher({ variant }: { variant: GuideProps["variant"] }) {
       animate={{ opacity: 1, y: 0, scale: 1 }}
       exit={{ opacity: 0, y: 16, scale: 0.95 }}
       transition={{ type: "spring", stiffness: 300, damping: 26, delay: 0.4 }}
-      aria-label="Më prezanto: guided tour of the portfolio"
+      aria-label="Portfolio tour: a guided walkthrough of the portfolio"
       style={{ left: pos.left, top: pos.top, height: LAUNCHER.h }}
       className="material-thick rim fixed z-9500 flex items-center gap-2.5 rounded-full py-1.5 pl-1.5 pr-4 text-left elevate-panel transition hover:scale-[1.03] active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
     >
-      <span className="relative">
-        <Avatar className="size-9 rounded-full ring-2 ring-primary/60" />
-        <span className="absolute -right-0.5 -top-0.5 grid size-4 place-items-center rounded-full bg-primary text-primary-foreground">
-          <Sparkles className="size-2.5" />
-        </span>
-      </span>
+      <Avatar className="size-9 shrink-0 rounded-full ring-2 ring-primary/60" />
       <span className="leading-tight">
         <span className="block text-[13px] font-semibold text-foreground">
-          Më prezanto
+          Portfolio tour
         </span>
         <span className="block text-[11px] text-muted-foreground">
-          Guided tour · SQ / EN
+          Walkthrough · EN / SQ
         </span>
       </span>
     </motion.button>
