@@ -92,13 +92,17 @@ const PROJECT_SUMMARY: Record<string, { en: string; sq: string }> = {
     en: "Bachelor's thesis: a Go service that turns plain-language instructions into MySQL operations through the OpenAI API.",
     sq: "Teza e bachelor-it: një shërbim në Go që i kthen udhëzimet në gjuhë natyrale në operacione MySQL, përmes OpenAI API.",
   },
-  "agent-lab": {
-    en: "Three AI agents in progress: RAG research, data analysis, and a multi-agent reporting team.",
-    sq: "Tre agjentë AI në zhvillim: kërkim me RAG, analizë të dhënash dhe një ekip agjentësh për raporte.",
+  "ekonomisti-bot": {
+    en: "A prototype Telegram bot that keeps the books for a concrete-block business: AI reads the day's work, and Google Sheets calculates wages, costs, waste and profit.",
+    sq: "Një prototip boti në Telegram që mban financat e një biznesi blloqesh betoni: AI kupton punën e ditës, dhe Google Sheets llogarit pagat, kostot, firon dhe fitimin.",
   },
-  "expense-tracker": {
-    en: "A MERN app for tracking personal spending, built during an internship.",
-    sq: "Një aplikacion MERN për ndjekjen e shpenzimeve personale, i ndërtuar gjatë praktikës.",
+  "agent-lab": {
+    en: "Three AI agents in progress, built only on free services: research with cited sources, CSV analysis with charts, and a team that writes reports using both.",
+    sq: "Tre agjentë AI në zhvillim, vetëm me shërbime falas: kërkim me burime, analizë CSV me grafikë dhe një ekip që shkruan raporte duke përdorur të dy.",
+  },
+  "jobscout-ai": {
+    en: "In progress: an agent that finds job listings, scores the company and the fit, and sends the best matches to Telegram.",
+    sq: "Në zhvillim: një agjent që gjen njoftime pune, vlerëson kompaninë dhe përshtatjen, dhe dërgon më të mirat në Telegram.",
   },
 };
 

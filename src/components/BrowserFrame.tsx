@@ -5,7 +5,7 @@ export interface BrowserFrameProps {
   url?: string;
   /** Tailwind gradient classes, used when there's no screenshot. */
   accent: string;
-  /** Path under public/, e.g. "/shots/expense-tracker.png". */
+  /** Path under public/, e.g. "/shots/ekonomisti-bot.png". */
   screenshot?: string;
   /** Describes the screenshot. Required whenever one is supplied. */
   alt?: string;

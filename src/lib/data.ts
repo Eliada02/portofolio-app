@@ -75,7 +75,7 @@ export type Project = {
   /** Spans the full width of the bento grid — reserve it for one project. */
   featured?: boolean;
   /**
-   * Path under public/, e.g. "/shots/expense-tracker.png". Without one the
+   * Path under public/, e.g. "/shots/ekonomisti-bot.png". Without one the
    * card frame paints the accent gradient instead of an empty placeholder.
    */
   screenshot?: string;
@@ -104,6 +104,20 @@ export const projects: Project[] = [
       "An operating system you can actually use, so exploring it is the demonstration.",
   },
   {
+    id: "ekonomisti-bot",
+    name: "Ekonomisti Bot",
+    year: "2026",
+    summary: "A Telegram bot that keeps the books for a concrete-block business.",
+    description:
+      "A prototype bookkeeping assistant for a concrete-block manufacturer. The day's work is written to a Telegram bot in plain language; an LLM extracts the figures and stores them in Google Sheets, where wages, costs, waste and gross and net profit are calculated automatically.",
+    tags: ["Python", "Telegram", "Google Sheets", "LLM"],
+    accent: "from-brand-cerise to-brand-sand",
+    problem:
+      "A day's production is easy to describe and tedious to type into a spreadsheet.",
+    solution:
+      "Describe the day in a Telegram message; an LLM structures it and Google Sheets does the accounting.",
+  },
+  {
     id: "ai-backend-service",
     name: "AI as a Backend Service",
     year: "2024",
@@ -122,26 +136,27 @@ export const projects: Project[] = [
     id: "agent-lab",
     name: "Agent Lab",
     year: "2026",
-    summary: "Three AI agents, in progress.",
+    summary: "Three AI agents built only on free-tier services. In progress.",
     description:
-      "A research RAG assistant, a data-analyst agent and a multi-agent report team, built on free-tier AI services. Work in progress.",
-    tags: ["AI agents", "RAG", "Python"],
+      "A portfolio project of three AI agents built only on free-tier services: a research assistant that answers questions from documents and the web with cited sources, a data-analyst agent that explores CSV files and produces charts, and a multi-agent team that writes reports using the first two. Work in progress.",
+    tags: ["Python", "AI agents", "RAG", "Multi-agent"],
     accent: "from-brand-ink to-brand-cerise",
     problem: "Learning how agents behave takes building them, not reading about them.",
-    solution: "Three small agents, each exploring a different pattern: retrieval, analysis and collaboration.",
+    solution: "A research agent that cites its sources, a CSV analyst that charts, and a team that combines both into reports.",
   },
   {
-    id: "expense-tracker",
-    name: "Expense Tracker",
-    year: "2023",
-    summary: "Full stack MERN app for tracking personal spending.",
+    id: "jobscout-ai",
+    name: "JobScout AI",
+    year: "2026",
+    summary: "An agent that hunts for jobs and sends the best matches to Telegram. In progress.",
     description:
-      "A full stack expense tracker built during a 150-hour internship at Albania Lab, on the MERN stack: a React front end integrated with an Express and Node.js API backed by MongoDB.",
-    tags: ["React", "Node.js", "Express.js", "MongoDB"],
-    repo: "https://github.com/Eliada02/Expense-Tracker-Application",
-    accent: "from-brand-sand to-brand-cerise",
-    problem: "Tracking personal spending across categories without living in a spreadsheet.",
-    solution: "A MERN app with transaction CRUD and category summaries.",
+      "An AI agent that searches job listings on its own, evaluates each company and how well the role fits, and sends the strongest matches to Telegram. Work in progress.",
+    tags: ["Python", "AI agents", "Telegram"],
+    accent: "from-brand-ink to-brand-magenta",
+    problem:
+      "Job hunting means scanning dozens of listings a day to find the few worth applying to.",
+    solution:
+      "An agent that does the scanning and scoring, and only sends the strong matches.",
   },
 ];
 

@@ -27,6 +27,9 @@ import {
   siPostman,
   siShadcnui,
   siWhatsapp,
+  siPython,
+  siTelegram,
+  siGooglesheets,
 } from "simple-icons";
 import { EXTRA_BRANDS } from "./brand-paths";
 
@@ -66,6 +69,9 @@ const BRANDS: Record<string, Brand> = {
   Postman: siPostman,
   "shadcn/ui": siShadcnui,
   WhatsApp: siWhatsapp,
+  Python: siPython,
+  Telegram: siTelegram,
+  "Google Sheets": siGooglesheets,
   Slack: EXTRA_BRANDS.slack,
   LinkedIn: EXTRA_BRANDS.linkedin,
   "VS Code": EXTRA_BRANDS.visualstudiocode,
